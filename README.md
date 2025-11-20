@@ -2,13 +2,20 @@
 
 Jednoduchá aplikace pro automatické generování pokračování povídek pomocí Claude AI ve stylu Miloše Čermáka.
 
+## 🌐 Online verze
+
+**Vyzkoušejte aplikaci přímo v prohlížeči:** [https://povidka.streamlit.app](https://share.streamlit.io)
+
+*(Po nasazení na Streamlit Cloud zde bude správný odkaz)*
+
 ## ✨ Vlastnosti
 
 - Generování originálních pokračování povídek ve stylu Miloše Čermáka
 - Nečekané a překvapivé konce
 - Bohatý jazyk a živé popisy
-- Interaktivní CLI rozhraní
-- Možnost uložení vygenerovaných povídek
+- **Webové rozhraní (Streamlit)** - použitelné přímo v prohlížeči
+- **CLI rozhraní** - pro terminál
+- Možnost uložení a stažení vygenerovaných povídek
 
 ## 📋 Požadavky
 
@@ -39,15 +46,26 @@ export ANTHROPIC_API_KEY='váš-api-klíč'
 
 ## 💡 Použití
 
-### Základní spuštění
+### 🌐 Webové rozhraní (Streamlit)
 
+**Lokální spuštění:**
+```bash
+streamlit run streamlit_app.py
+```
+
+Aplikace se otevře v prohlížeči na `http://localhost:8501`
+
+**Online verze:**
+Použijte nasazenou verzi na Streamlit Cloud (viz odkaz výše)
+
+### 🖥️ CLI rozhraní
+
+**Spuštění:**
 ```bash
 python app.py
 ```
 
-### Interaktivní režim
-
-Po spuštění aplikace:
+**Interaktivní režim:**
 1. Zadejte začátek povídky (první větu nebo více vět)
 2. Ukončete zadávání stisknutím Enter 2x
 3. Počkejte na vygenerování pokračování
@@ -92,10 +110,14 @@ Aplikace generuje povídky inspirované stylem Miloše Čermáka:
 
 ```
 povidka/
-├── app.py                  # Hlavní CLI aplikace
+├── streamlit_app.py        # Webová aplikace (Streamlit)
+├── app.py                  # CLI aplikace
 ├── story_generator.py      # Modul pro generování povídek
 ├── requirements.txt        # Python závislosti
 ├── .env.example           # Vzorový soubor pro API klíč
+├── .streamlit/            # Streamlit konfigurace
+│   ├── config.toml        # Nastavení vzhledu
+│   └── secrets.toml.example # Vzorový soubor pro API klíč
 └── README.md              # Dokumentace
 ```
 
@@ -107,9 +129,18 @@ Obsahuje funkci `generate_story(first_sentence)`, která:
 - Volá Claude AI API s detailním promptem
 - Vrací vygenerovanou povídku
 
+### `streamlit_app.py`
+Webová aplikace s moderním UI, která:
+- Poskytuje interaktivní webové rozhraní
+- Umožňuje víceřádkový vstup textu
+- Zobrazuje vygenerované povídky v elegantním formátu
+- Umožňuje stažení povídek jako TXT soubor
+- Obsahuje příklady začátků povídek
+- Může běžet lokálně nebo na Streamlit Cloud
+
 ### `app.py`
 CLI aplikace, která:
-- Získává vstup od uživatele
+- Získává vstup od uživatele v terminálu
 - Volá generátor povídek
 - Zobrazuje výsledek
 - Umožňuje uložení do souboru
@@ -127,6 +158,46 @@ Aplikace používá:
 - "Sedli si ke stolu a číšník jim přinesl dvě piva."
 - "Režisér řekl, že kamera běží, a poprosil kolegu, aby tlesknul."
 - "Podíval se na hodinky, bylo půl druhé v noci a na zastávce stáli tři lidé."
+
+## 🚢 Deployment na Streamlit Cloud
+
+### Postup nasazení:
+
+1. **Pushněte kód na GitHub**
+   ```bash
+   git push origin main
+   ```
+
+2. **Přejděte na [Streamlit Cloud](https://share.streamlit.io)**
+   - Přihlaste se pomocí GitHub účtu
+
+3. **Vytvořte novou aplikaci:**
+   - Klikněte na "New app"
+   - Vyberte váš repozitář: `miloscermak/povidka`
+   - Main file path: `streamlit_app.py`
+   - Klikněte na "Advanced settings"
+
+4. **Nastavte Secrets (API klíč):**
+   V sekci "Secrets" vložte:
+   ```toml
+   ANTHROPIC_API_KEY = "váš-api-klíč"
+   ```
+
+5. **Deploy:**
+   - Klikněte na "Deploy"
+   - Aplikace se během 2-3 minut nasadí
+
+6. **Sdílejte:**
+   - Získáte URL ve tvaru: `https://username-povidka-streamlit-app-xxx.streamlit.app`
+   - Tuto URL můžete sdílet s kýmkoliv
+
+### Poznámky k deploymentu:
+
+- ✅ Streamlit Cloud je **zdarma** pro veřejné projekty
+- ✅ Automaticky se aktualizuje při každém push do GitHub
+- ✅ Podpora pro secrets (API klíče)
+- ⚠️ Spí po 7 dnech nečinnosti (probudí se při první návštěvě)
+- ⚠️ Omezené zdroje (ale pro tuto aplikaci dostačující)
 
 ## ⚠️ Důležité poznámky
 

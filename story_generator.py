@@ -138,7 +138,7 @@ Svůj příběh napiš do <story> tagů. Před samotným příběhem můžeš vy
 Začni psát příběh ihned, bez dalšího úvodu nebo komentáře.'''
 
         response = client.messages.create(
-            model="claude-3-7-sonnet-20250219",
+            model="claude-opus-4-6",
             max_tokens=5000,
             temperature=0.8,
             messages=[{

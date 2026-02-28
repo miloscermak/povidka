@@ -148,7 +148,7 @@ CLI aplikace, která:
 ## 🤝 Model a API
 
 Aplikace používá:
-- **Model:** Claude 3.7 Sonnet (`claude-3-7-sonnet-20250219`)
+- **Model:** Claude Opus 4.6 (`claude-opus-4-6`)
 - **Temperature:** 0.8 (pro kreativitu)
 - **Max tokens:** 5000
 
